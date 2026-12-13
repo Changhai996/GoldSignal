@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --gold: #C99700; --muted: #8E8E93; }
+  body { font: 13px -apple-system, "PingFang SC", sans-serif; margin: 0; width: 340px; }
+  header { padding: 14px 16px 10px; border-bottom: 1px solid rgba(128,128,128,.25); }
+  .big { font-size: 34px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+  .big.zero { color: var(--muted); }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .top { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; }
+  #ring { width: 48px; height: 48px; }
+  .price { font-size: 15px; font-weight: 600; margin-top: 2px; }
+  .change { color: #FF9500; font-weight: 600; font-size: 12px; margin-top: 4px; }
+  section { padding: 10px 16px; border-bottom: 1px solid rgba(128,128,128,.25); }
+  h3 { margin: 0 0 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .score { font-weight: 700; min-width: 34px; text-align: right; }
+  .on { color: #34C759; } .off { color: #FF3B30; } .mid { color: #FF9500; }
+  .detail { color: var(--muted); font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td { padding: 2px 0; } td:last-child { text-align: right; font-weight: 600; }
+  .hist { max-height: 120px; overflow-y: auto; }
+  .err { color: #FF3B30; font-size: 12px; }
+  footer { padding: 8px 16px 12px; display: flex; gap: 8px; align-items: center; }
+  button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(128,128,128,.4); background: transparent; cursor: pointer; }
+  select { font: inherit; }
+  .note { color: var(--muted); font-size: 10px; padding: 0 16px 10px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="sub">黄金建议仓位（占黄金配置额度）</div>
+    <div class="top">
+      <canvas id="ring" width="96" height="96"></canvas>
+      <div>
+        <div id="pos" class="big">—</div>
+        <div id="price" class="price"></div>
+        <div id="priceD" class="sub"></div>
+      </div>
+    </div>
+    <div id="date" class="sub"></div>
+    <div id="change" class="change"></div>
+    <div id="err" class="err"></div>
+  </header>
+
+  <section>
+    <h3>信号</h3>
+    <div class="row"><span>动量（6M + 12M vs 国债）</span><span id="mom" class="score">—</span></div>
+    <div id="momD" class="detail"></div>
+    <div class="row"><span>美联储（2Y &lt; FF 上限）</span><span id="fed" class="score">—</span></div>
+    <div id="fedD" class="detail"></div>
+    <div class="row"><span>波动率系数</span><span id="vol" class="score">—</span></div>
+    <div id="volD" class="detail"></div>
+  </section>
+
+  <section>
+    <h3>纳斯达克 100 估值（仅参考，不影响仓位）</h3>
+    <div class="row"><span>当前 PE</span><span id="ndxPe" class="score">—</span></div>
+    <div id="ndxD" class="detail"></div>
+    <div id="ndxPeriods"></div>
+  </section>
+
+  <section>
+    <h3>历史仓位变化</h3>
+    <div class="hist"><table id="hist"></table></div>
+  </section>
+
+  <footer>
+    <button id="refresh">立即刷新</button>
+    <label>基准波动
+      <select id="tv">
+        <option value="0.10">10%</option>
+        <option value="0.15">15%</option>
+        <option value="0.20">20%</option>
+      </select>
+    </label>
+    <label>频率
+      <select id="freq">
+        <option value="24">每天</option>
+        <option value="168">每周</option>
+      </select>
+    </label>
+  </footer>
+  <div class="note">金价：COMEX 期货 (GC=F) × 美元兑人民币 (CNY=X) ÷ 31.1035 g/oz，仅供参考，非上金所报价。信号数据：Yahoo Finance (GLD)、FRED (DGS2/DGS1/DTB6/DFEDTARU)。纳指 PE：worldperatio.com（基于 QQQ 估算；长期均值已剔除首尾各 10% 异常值，分位按月度数据计算）。规则计算结果，非投资建议。</div>
+  <script src="popup.js"></script>
+</body>
+</html>
