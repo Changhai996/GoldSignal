@@ -2,6 +2,9 @@
 
 一个开源、免费的 Safari 扩展（macOS）。打开浏览器就能在工具栏上看到按规则算出的黄金参考仓位，点开还能看到纳斯达克 100 的估值。
 
+📱 **不想装也能看：网页版 → https://changhai996.github.io/GoldSignal/**
+手机、平板、电脑打开就能看，每个交易日自动更新，还多了近一年的仓位走势图和近 20 年的纳指 PE 走势图。iPhone 上点 Safari 的分享按钮 →「添加到主屏幕」，就能像 App 一样打开。
+
 <img src="docs/screenshot.jpg" width="420" alt="Gold Signal 弹窗截图">
 
 ## 下载
@@ -64,6 +67,10 @@
 - **数据日期比今天早一两天**：数据源通常延迟 1 个交易日，周末和美国节假日也不更新，属于正常现象。
 - **纳指 PE 显示“暂不可用”**：worldperatio.com 暂时访问不了或者改版了。这不影响黄金信号。
 - **安全吗？** 全部代码都在 `extension` 文件夹里，一共 4 个文件，可以自己看。扩展只访问上面 3 个数据网站，**没有**申请读取你浏览的网页的权限。安装脚本 `install.sh` 也是纯文本，运行前可以打开看看。
+
+## 网页版是怎么生成的
+
+`.github/workflows/pages.yml` 在每个交易日北京时间早上 7 点左右，用 GitHub Actions 运行 `node web/build.mjs`，生成的页面发布到 GitHub Pages。构建脚本直接加载 `extension/background.js`，调用里面的取数和计算函数，所以网页和扩展的结果一致。近一年的仓位走势按规则逐日回算，每天只用当天及以前的数据。本地预览：运行 `node web/build.mjs`，然后打开 `site/index.html`。
 
 ## 数据来源
 
